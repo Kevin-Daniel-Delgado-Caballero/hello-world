@@ -58,10 +58,12 @@
       return '<span class="tok-com">' + escaped + "</span>";
     }
 
+    // Detecta comentarios al final o al inicio de la línea (fuera de cadenas).
     let codePart = escaped;
     let commentPart = "";
+    const trimmed = text.trimStart();
 
-    // Detecta comentarios de fin de línea (#, //, --) fuera de comillas.
+    // Comentario de fin de línea: busca // o # o -- fuera de comillas.
     let inQuote = null;
     let cut = -1;
     for (let i = 0; i < text.length; i++) {
@@ -90,6 +92,7 @@
     while (i < src.length) {
       const ch = src[i];
       if (ch === "&" && src.startsWith("&quot;", i)) {
+        // Cadena que empezó con comilla doble escapada
         const end = src.indexOf("&quot;", i + 6);
         if (end !== -1) {
           tokens.push('<span class="tok-str">' + src.slice(i, end + 6) + "</span>");
@@ -155,6 +158,16 @@
     noResultsEl.hidden = list.length > 0;
   }
 
+  function centerActiveInList() {
+    if (!window.matchMedia("(max-width: 900px)").matches) return;
+    const active = langListEl.querySelector(".lang-item.active");
+    if (!active) return;
+    const listRect = langListEl.getBoundingClientRect();
+    const itemRect = active.getBoundingClientRect();
+    const delta = itemRect.left - listRect.left - (listRect.width - itemRect.width) / 2;
+    if (Math.abs(delta) > 4) langListEl.scrollBy({ left: delta, behavior: "smooth" });
+  }
+
   function updateProgress() {
     $("#progressText").textContent = visited.size + " / " + LANGUAGES.length + " explorados";
   }
@@ -186,7 +199,7 @@
       '<article class="lang-header" style="--accent:' + lang.color + '">' +
         '<div class="lang-header-top">' +
           '<div class="lang-emoji" aria-hidden="true">' + lang.emoji + "</div>" +
-          "<div>" +
+          '<div class="lang-info">' +
             '<h1 class="lang-title">Hola Mundo en ' + escapeHtml(lang.name) + "</h1>" +
             '<div class="lang-tags">' +
               '<span class="tag accent">' + escapeHtml(lang.category) + "</span>" +
@@ -312,6 +325,7 @@
     saveVisited();
 
     renderSidebar(searchEl.value);
+    centerActiveInList();
     renderLanguage(lang);
     updateProgress();
 

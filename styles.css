@@ -97,6 +97,7 @@ body {
   background: rgba(17, 24, 48, 0.7);
   font-size: 0.82rem;
   color: var(--muted);
+  white-space: nowrap;
 }
 
 .progress-dot {
@@ -141,6 +142,7 @@ body {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  white-space: nowrap;
 }
 
 .hero-sub {
@@ -197,7 +199,9 @@ body {
   max-height: calc(100vh - 100px);
 }
 
-.search-wrap { position: relative; }
+.search-wrap {
+  position: relative;
+}
 
 .search-icon {
   position: absolute;
@@ -345,6 +349,11 @@ body {
   font-size: 1.9rem;
   background: color-mix(in srgb, var(--accent) 16%, transparent);
   border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
+}
+
+.lang-info {
+  min-width: 0;
+  flex: 1 1 220px;
 }
 
 .lang-title {
@@ -685,22 +694,27 @@ body {
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
   }
 
   .sidebar {
     position: static;
     max-height: none;
+    min-width: 0;
   }
 
   .lang-list {
     flex-direction: row;
     overflow-x: auto;
     overflow-y: hidden;
-    padding-bottom: 6px;
+    padding-bottom: 4px;
     gap: 8px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
+
+  .lang-list::-webkit-scrollbar { display: none; }
 
   .lang-item {
     width: auto;
@@ -712,7 +726,21 @@ body {
 
   .lang-item .name { white-space: nowrap; }
 
+  .content { scroll-margin-top: 84px; }
+
   .lang-header { padding: 20px 18px; }
+
+  .lang-header-top { gap: 12px; }
+
+  .lang-emoji { width: 48px; height: 48px; font-size: 1.5rem; border-radius: 13px; }
+
+  .lang-info { flex: 1 1 180px; }
+
+  .run-box { white-space: normal; flex-wrap: wrap; gap: 4px 10px; overflow-wrap: anywhere; }
+
+  .code-toolbar-actions { width: 100%; }
+
+  .code-toolbar-actions .btn { flex: 1 1 auto; justify-content: center; }
 
   .code-lines { font-size: 0.82rem; }
 
@@ -723,6 +751,25 @@ body {
   .line-content { padding-left: 12px; padding-right: 12px; }
 
   .line-note { margin-left: 12px; margin-right: 12px; }
+}
+
+@media (max-width: 560px) {
+  .topbar { padding: 12px 14px; }
+  .brand { font-size: 1rem; gap: 8px; }
+  .brand-mark { width: 30px; height: 30px; }
+  .progress-pill { padding: 6px 10px; font-size: 0.74rem; gap: 6px; }
+
+  .hero { padding: 28px 16px 20px; }
+  .hero h1 { font-size: clamp(1.7rem, 8vw, 2.3rem); margin-top: 14px; }
+  .hero-sub { font-size: 0.95rem; }
+  .hero-stats { gap: 10px; margin-top: 22px; flex-wrap: nowrap; }
+  .stat { flex: 1 1 0; min-width: 0; }
+  .stat strong { font-size: 1.35rem; }
+  .stat span { font-size: 0.72rem; }
+
+  .info-grid { grid-template-columns: minmax(0, 1fr); }
+
+  .lang-title { font-size: 1.35rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
