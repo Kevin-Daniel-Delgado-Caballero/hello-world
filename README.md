@@ -1,6 +1,6 @@
-# Hola Mundo — 27 lenguajes explicados línea por línea
+# Hola Mundo en 27 lenguajes 😎
 
-Página web interactiva para aprender a escribir un **Hola Mundo** en 27 lenguajes de programación. Cada línea de código tiene su explicación y se puede abrir con un clic.
+Página web para aprender a escribir el legendario y mitico "Hola Mundo" en 27 lenguajes de programación diferentes. Cada línea de código tiene su explicación y se puede abrir con un clic.
 
 ## Contenido
 
