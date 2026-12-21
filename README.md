@@ -1,13 +1,12 @@
 # Hola Mundo en 27 lenguajes 😎
 
-Página web para aprender a escribir el legendario y mitico "Hola Mundo" en 27 lenguajes de programación diferentes. Cada línea de código tiene su explicación y se puede abrir con un clic.
+Página web para aprender a escribir el legendario y mitico "Hola Mundo" en 27 lenguajes de programación diferentes. Cada línea de código tiene su explicación solo dale click y entenderás.
 
 ## Contenido
 
-- 27 lenguajes: Python, JavaScript, Node.js, TypeScript, Java, C, C++, C#, Go, Rust, Ruby, PHP, Swift, Kotlin, Dart, Lua, Perl, R, MATLAB, Haskell, Elixir, Scala, Bash, PowerShell, SQL, Ensamblador x86-64 y HTML.
+- 27 lenguajes de programación: Python, JavaScript, Node.js, TypeScript, Java, C, C++, C#, Go, Rust, Ruby, PHP, Swift, Kotlin, Dart, Lua, Perl, R, MATLAB, Haskell, Elixir, Scala, Bash, PowerShell, SQL, Ensamblador x86-64 y HTML.
 - Explicación línea por línea de todo el código.
-- Buscador de lenguajes, botón para copiar el código, botón para abrir todas las explicaciones y progreso guardado en el navegador.
-- Navegación con botones y con las flechas del teclado.
+- Buscador de lenguajes, y explicación para cada linea de código en cada uno!.
 
 ## Ver en línea
 
